@@ -74,7 +74,7 @@ func main() {
 		lines := strings.Split(string(out), "\n")
 		for _, line := range lines {
 			if strings.HasPrefix(line, "PRETTY_NAME=") {
-				distro = strings.Trim(line[13:], `"`)
+				distro = strings.Trim(line[13:], "`")
 				break
 			}
 		}
@@ -82,7 +82,7 @@ func main() {
 
 	// Print information
 	fmt.Println(green("==OS Info v0.1=="))
-	fmt.Println(cyan("--- 🖥️ System Information ---"))
+	fmt.Println(cyan("---\ud83d\udcbb System Information ---"))
 	fmt.Printf("👤 User: %s\n", green(currentUser.Username))
 	fmt.Printf("🐧 Distro: %s\n", green(distro))
 	fmt.Printf("🌐 Hostname: %s\n", green(hostInfo.Hostname))
